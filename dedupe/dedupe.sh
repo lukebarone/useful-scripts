@@ -79,7 +79,7 @@ declare -A FILE_HASHES
 echo "  Checking dupes... (format: new_file and first_file, sorted)"
 
 while read -r hash filename; do
-    if [[ -n "${FILE_HASHES[$hash]}" ]]; then
+    if [[ -v FILE_HASHES[$hash] ]]; then
         # File hash seen already
         printf "\e[0;33mDuplicate hash found - %s and %s\n" "${filename}" "${FILE_HASHES[$hash]}"
         if [[ $DELETE == 1 ]]; then
@@ -106,6 +106,6 @@ while read -r hash filename; do
             fi
         fi
     else
-        FILE_HASHES[$hash]="${filename}"
+        FILE_HASHES[$hash]=${filename}
     fi
 done < <(sort "${TMPFILE}")
